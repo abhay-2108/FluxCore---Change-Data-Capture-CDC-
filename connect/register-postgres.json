@@ -1,0 +1,19 @@
+{
+  "name": "postgres-source",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "cdc_user",
+    "database.password": "cdc_pass",
+    "database.dbname": "fluxcore",
+    "topic.prefix": "fluxcore",
+    "table.include.list": "public.users,public.ledger",
+    "plugin.name": "pgoutput",
+    "decimal.handling.mode": "double",
+    "slot.name": "fluxcore_slot",
+    "publication.autocreate.mode": "all_tables",
+    "publication.name": "fluxcore_pub",
+    "snapshot.mode": "initial"
+  }
+}
